@@ -1,0 +1,188 @@
+.certificateGrid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.certificateCard {
+  appearance: none;
+  background: #fff;
+  border: 1px solid rgba(26, 28, 28, 0.18);
+  border-radius: 10px;
+  box-shadow: 0 14px 34px rgba(26, 28, 28, 0.08);
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  overflow: hidden;
+  padding: 0;
+  text-align: left;
+  transform: translateY(0);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.certificateCard:hover {
+  border-color: rgba(211, 47, 47, 0.55);
+  box-shadow: 0 22px 48px rgba(26, 28, 28, 0.14);
+  transform: translateY(-4px);
+}
+
+.certificateImage {
+  aspect-ratio: 3 / 4;
+  background: linear-gradient(180deg, #ffffff, #f3f3f3);
+  border-bottom: 1px solid rgba(26, 28, 28, 0.14);
+  position: relative;
+}
+
+.certificateImage img {
+  object-fit: contain;
+  padding: 8px;
+}
+
+.certificateCard span {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.35;
+  padding: 12px;
+  text-transform: uppercase;
+}
+
+.viewer {
+  align-items: center;
+  animation: fadeIn 180ms ease both;
+  background: rgba(10, 12, 12, 0.74);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 24px;
+  position: fixed;
+  z-index: 100;
+}
+
+.viewerPanel {
+  animation: riseIn 220ms ease both;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 34px 90px rgba(0, 0, 0, 0.36);
+  display: grid;
+  max-height: min(92vh, 980px);
+  max-width: min(92vw, 980px);
+  overflow: hidden;
+  width: 100%;
+}
+
+.viewerTopbar,
+.viewerControls {
+  align-items: center;
+  display: flex;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  font-weight: 800;
+  justify-content: space-between;
+  letter-spacing: 0.08em;
+  padding: 14px 16px;
+  text-transform: uppercase;
+}
+
+.viewerTopbar {
+  background: var(--charcoal);
+  color: #fff;
+}
+
+.viewerTopbar button,
+.viewerControls button {
+  align-items: center;
+  background: var(--fire);
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 800;
+  justify-content: center;
+  letter-spacing: 0.08em;
+  min-height: 36px;
+  padding: 10px 14px;
+  text-transform: uppercase;
+  transition:
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.viewerTopbar button {
+  height: 36px;
+  padding: 0;
+  width: 36px;
+}
+
+.viewerTopbar button:hover,
+.viewerControls button:hover {
+  background: var(--fire-dark);
+  transform: translateY(-1px);
+}
+
+.viewerImage {
+  background: #f4f4f4;
+  height: min(72vh, 760px);
+  position: relative;
+}
+
+.viewerImage img {
+  object-fit: contain;
+  padding: 18px;
+}
+
+.viewerControls {
+  background: #fff;
+  border-top: 1px solid rgba(26, 28, 28, 0.12);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 1100px) {
+  .certificateGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .certificateGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .viewer {
+    padding: 12px;
+  }
+
+  .viewerTopbar,
+  .viewerControls {
+    gap: 10px;
+  }
+
+  .viewerImage {
+    height: 68vh;
+  }
+}
