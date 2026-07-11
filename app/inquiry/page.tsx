@@ -20,7 +20,7 @@ export default async function InquiryPage({ searchParams }: InquiryPageProps) {
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader currentPath="/inquiry" />
       <main>
         <section className={styles.pageHero}>
           <div className={`container ${styles.pageHeroInner}`}>

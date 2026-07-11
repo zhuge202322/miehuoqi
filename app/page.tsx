@@ -407,7 +407,7 @@ function Inquiry() {
 export default function Home() {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader currentPath="/" />
       <main>
         <Hero />
         <ProductCatalog />

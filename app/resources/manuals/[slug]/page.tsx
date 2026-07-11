@@ -47,7 +47,7 @@ export default async function ManualPage({ params }: ManualPageProps) {
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader currentPath={`/resources/manuals/${manual.slug}`} />
       <main>
         <section className={styles.pageHero}>
           <div className={`container ${styles.pageHeroInner}`}>

@@ -46,7 +46,7 @@ export default function ResourcesPage() {
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader currentPath="/resources" />
       <main>
         <section className={styles.pageHero}>
           <div className={`container ${styles.pageHeroInner}`}>

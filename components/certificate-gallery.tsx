@@ -8,12 +8,22 @@ import styles from "./certificate-gallery.module.css";
 
 type CertificateGalleryProps = {
   certificates: CertificateImage[];
+  labels?: {
+    close?: string;
+    next?: string;
+    open?: string;
+    previous?: string;
+  };
 };
 
-export function CertificateGallery({ certificates }: CertificateGalleryProps) {
+export function CertificateGallery({ certificates, labels }: CertificateGalleryProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const active = activeIndex === null ? null : certificates[activeIndex];
   const activePosition = activeIndex === null ? 0 : activeIndex + 1;
+  const openLabel = labels?.open ?? "Open";
+  const closeLabel = labels?.close ?? "Close certificate preview";
+  const previousLabel = labels?.previous ?? "Previous";
+  const nextLabel = labels?.next ?? "Next";
 
   useEffect(() => {
     if (activeIndex === null) {
@@ -54,7 +64,7 @@ export function CertificateGallery({ certificates }: CertificateGalleryProps) {
       <div className={styles.certificateGrid}>
         {certificates.map((item, index) => (
           <button
-            aria-label={`Open ${item.title}`}
+            aria-label={`${openLabel} ${item.title}`}
             className={styles.certificateCard}
             key={item.image}
             onClick={() => setActiveIndex(index)}
@@ -85,7 +95,7 @@ export function CertificateGallery({ certificates }: CertificateGalleryProps) {
             <div className={styles.viewerTopbar}>
               <span id="certificate-viewer-title">{active.title}</span>
               <button
-                aria-label="Close certificate preview"
+                aria-label={closeLabel}
                 onClick={() => setActiveIndex(null)}
                 type="button"
               >
@@ -112,7 +122,7 @@ export function CertificateGallery({ certificates }: CertificateGalleryProps) {
                 }
                 type="button"
               >
-                Previous
+                {previousLabel}
               </button>
               <span>
                 {activePosition} / {certificates.length}
@@ -125,7 +135,7 @@ export function CertificateGallery({ certificates }: CertificateGalleryProps) {
                 }
                 type="button"
               >
-                Next
+                {nextLabel}
               </button>
             </div>
           </div>

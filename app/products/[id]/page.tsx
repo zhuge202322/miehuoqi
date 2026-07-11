@@ -61,7 +61,7 @@ export default async function ProductDetailPage({ params }: ProductDetailProps) 
 
   return (
     <>
-      <SiteHeader />
+      <SiteHeader currentPath={`/products/${product.id}`} />
       <main>
         <section className={styles.pageHero}>
           <div className={`container ${styles.pageHeroInner}`}>

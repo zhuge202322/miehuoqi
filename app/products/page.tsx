@@ -14,7 +14,7 @@ export const metadata = {
 export default function ProductsPage() {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader currentPath="/products" />
       <main>
         <section className={styles.pageHero}>
           <div className={`container ${styles.pageHeroInner}`}>
