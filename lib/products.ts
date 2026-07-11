@@ -25,11 +25,10 @@ export const company = {
   sourceProfile:
     "https://biz.cli.im/Pcview?name=https%3A%2F%2Fbiz.cli.im%2Ftest%2FHZ754984%3F&time=1",
   heroImages: [
-    "https://bizimg.clewm.net/374/416/1416374/1772929184513feab1ca4831f127b32066d7260de145f1772929178.png@.webp",
-    "https://bizimg.clewm.net/374/416/1416374/17729291844301ca48e49996f0fc78262dba240332cb51772929183.png@.webp"
+    "/images/company/factory-hero.webp",
+    "/images/company/factory-panel.webp"
   ],
-  mapImage:
-    "https://apis.map.qq.com/ws/staticmap/v2?center=38.494085464426%2C116.39616176455&format=jpg&key=YJBBZ-4FM33-Z4I3B-3K6WG-KESHQ-3AF5I&markers=icon%3Ahttps%3A%2F%2Fstatic.clewm.net%2Fcli%2Fimages%2Fmap_current_red%402x.png%7C38.494085464426%2C116.39616176455&scale=2&size=500%2A400&zoom=14&sig=10542e7d4f0de716c70b3ba1ec2d31d2"
+  mapImage: "/images/company/map.jpg"
 };
 
 export const products: Product[] = [
@@ -39,8 +38,7 @@ export const products: Product[] = [
     category: "Handheld Series",
     agent: "ABC Dry Powder",
     format: "Portable",
-    image:
-      "https://bizimg.clewm.net/374/416/1416374/177295559693502febb672ee5d5af2a84d307b4591d0a1772955456.jpg@100Q",
+    image: "/images/products/portable-dry-powder.jpg",
     sourceUrl: "https://biz.cli.im/sc/EU1435813?type=biz",
     models: ["MF/ABCE1", "MF/ABCE2", "MF/ABCE3", "MF/ABCE4", "MF/ABCE5", "MF/ABCE8"],
     standards: ["GB4351-2023"],
@@ -57,8 +55,7 @@ export const products: Product[] = [
     category: "Wheeled Series",
     agent: "ABC Dry Powder",
     format: "Wheeled",
-    image:
-      "https://bizimg.clewm.net/374/416/1416374/1772955597693dc5b45be32531b9235917fb23f5e9f6c1772955490.jpg@100Q",
+    image: "/images/products/wheeled-dry-powder.jpg",
     sourceUrl: "https://biz.cli.im/sc/IS1435814?type=biz",
     models: ["MFT/ABCE20", "MFT/ABCE35", "MFT/ABCE50"],
     standards: ["GB8109-2023"],
@@ -75,8 +72,7 @@ export const products: Product[] = [
     category: "Automatic Series",
     agent: "ABC Dry Powder",
     format: "Suspended",
-    image:
-      "https://bizimg.clewm.net/374/416/1416374/1772955597192e9e2f29fbb9db88f3d6e073470d746541772955583.jpg@100Q",
+    image: "/images/products/suspended-dry-powder.jpg",
     sourceUrl: "https://biz.cli.im/sc/IW1435815?type=biz",
     models: ["FZX-ACT4", "FZX-ACT6", "FZX-ACT8"],
     standards: ["Factory inspection", "Project configurable"],
@@ -93,8 +89,7 @@ export const products: Product[] = [
     category: "Handheld Series",
     agent: "CO2",
     format: "Portable",
-    image:
-      "https://bizimg.clewm.net/374/416/1416374/1781691043491dc1c71f3983cb81dff606682b6adf6fb1781689531.jpg@100Q",
+    image: "/images/products/portable-co2.jpg",
     sourceUrl: "https://biz.cli.im/sc/HQ1438297?type=biz",
     models: ["MT/2", "MT/3", "MT/5", "MT/7"],
     standards: ["Factory inspection", "Pressure vessel control"],
@@ -111,8 +106,7 @@ export const products: Product[] = [
     category: "Wheeled Series",
     agent: "CO2",
     format: "Wheeled",
-    image:
-      "https://bizimg.clewm.net/374/416/1416374/178169104379981bb2c4fa59cd494d750812b5338a4861781689985.jpg@100Q",
+    image: "/images/products/wheeled-co2.jpg",
     sourceUrl: "https://biz.cli.im/sc/IX1438299?type=biz",
     models: ["MTT/24", "MTT/30"],
     standards: ["Factory inspection", "Pressure vessel control"],
@@ -129,8 +123,7 @@ export const products: Product[] = [
     category: "Handheld Series",
     agent: "Water-Based",
     format: "Portable",
-    image:
-      "https://bizimg.clewm.net/374/416/1416374/1781691043328272c1910e7d671645ec6a5dc09080b891781690793.jpg@100Q",
+    image: "/images/products/portable-water-based.jpg",
     sourceUrl: "https://biz.cli.im/sc/MN1438300?type=biz",
     models: ["MSZ/3", "MSZ/6", "MSZ/9"],
     standards: ["Factory inspection", "Water-based formulation"],
@@ -147,8 +140,7 @@ export const products: Product[] = [
     category: "Wheeled Series",
     agent: "Water-Based",
     format: "Wheeled",
-    image:
-      "https://bizimg.clewm.net/374/416/1416374/17816910445820859cc7e8e3abe02c95ee387537daa821781691038.jpg@100Q",
+    image: "/images/products/wheeled-water-based.jpg",
     sourceUrl: "https://biz.cli.im/sc/KM1438301?type=biz",
     models: ["MST/25", "MST/45"],
     standards: ["Factory inspection", "Water-based formulation"],

@@ -131,7 +131,7 @@
   background:
     linear-gradient(120deg, rgba(211, 47, 47, 0.23), transparent 42%),
     linear-gradient(90deg, rgba(0, 0, 0, 0.94), rgba(0, 0, 0, 0.55)),
-    url("https://lh3.googleusercontent.com/aida-public/AB6AXuCMPOd0xo-X4Nd_93yvW7deBWYEBUIq6Xu5QngH6XL6wGDdbj9f1sNrCAsZdxC9yss6e5fl4WanuALBwv5rr0l9-FMbfhmHryBfcQEFkywv1jMd76SG4CQiwYHaDRM21jdXP6-6MNIE1moB4LxeWfCF_Nr-Ke3yXORZbbhnwUaMTftLwmG0JGXYzrpdccVO8a9E00TsF99Wyt9cM23DTHUatjk4sij66WBmAnZk_LkpbN3iqcMLK8aA9VILFx6Fj8hc3zToQAJ6Dp9E");
+    url("/images/company/hero-background.png");
   background-position: center;
   background-size: cover;
   inset: 0;
