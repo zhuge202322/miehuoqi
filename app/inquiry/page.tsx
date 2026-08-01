@@ -1,21 +1,25 @@
 import Image from "next/image";
-import { MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
-import { company, products } from "@/lib/products";
+import { findSectionImage, getPublicContent } from "@/lib/cms-store";
 import styles from "../subpages.module.css";
 
 type InquiryPageProps = {
   searchParams?: Promise<{ product?: string }>;
 };
 
-export const metadata = {
-  title: "Inquiry | Tezhi Fire Safety",
-  description:
-    "Send an extinguisher procurement inquiry for dry powder, CO2, water-based and wheeled fire extinguisher products."
-};
+export async function generateMetadata() {
+  const { company } = await getPublicContent();
+  return {
+    title: `Inquiry | ${company.siteName}`,
+    description: "Send an extinguisher procurement inquiry for dry powder, CO2, water-based and wheeled fire extinguisher products."
+  };
+}
 
 export default async function InquiryPage({ searchParams }: InquiryPageProps) {
   const query = await searchParams;
+  const { company, products, sectionImages } = await getPublicContent();
+  const mapImage = findSectionImage(sectionImages, "inquiry", "map");
   const selectedProduct = products.find((product) => product.id === query?.product);
 
   return (
@@ -100,23 +104,25 @@ export default async function InquiryPage({ searchParams }: InquiryPageProps) {
               <span className="section-label">Contact channel</span>
               <h2>Direct Factory Contact</h2>
               <div className={styles.contactStack}>
-                <a href={company.telHref}>
+                <a href={`tel:${company.phone.replace(/[^+\d]/g, "")}`}>
                   <Phone aria-hidden="true" size={19} />
                   {company.phone}
                 </a>
+                {company.email ? <a href={`mailto:${company.email}`}><Mail aria-hidden="true" size={19} />{company.email}</a> : null}
+                {company.whatsapp ? <a href={`https://wa.me/${company.whatsapp.replace(/\D/g, "")}`}><MessageCircle aria-hidden="true" size={19} />{company.whatsapp}</a> : null}
                 <p>
                   <MapPin aria-hidden="true" size={19} />
                   {company.address}
                 </p>
               </div>
-              <div className={styles.map}>
+              {mapImage ? <div className={styles.map}>
                 <Image
-                  alt="Map location for Hebei Tezhi Fire Fighting Equipment Co., Ltd."
+                  alt={mapImage.alt || company.legalName}
                   fill
                   sizes="(max-width: 900px) 90vw, 420px"
-                  src={company.mapImage}
+                  src={mapImage.image}
                 />
-              </div>
+              </div> : null}
             </aside>
           </div>
         </section>

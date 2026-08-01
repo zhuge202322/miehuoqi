@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { LocalizedInquiryPage } from "@/components/localized-pages";
 import { getDictionary, getLocalizedProduct, isLocale, locales } from "@/lib/i18n";
+import { getPublicContent } from "@/lib/cms-store";
 
 type LocalizedInquiryProps = {
   params: Promise<{ locale: string }>;
@@ -13,17 +14,18 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: LocalizedInquiryProps) {
   const { locale: value } = await params;
+  const { company } = await getPublicContent();
 
   if (!isLocale(value)) {
     return {
-      title: "Inquiry | Tezhi Fire Safety"
+      title: `Inquiry | ${company.siteName}`
     };
   }
 
   const dictionary = getDictionary(value);
 
   return {
-    title: `${dictionary.inquiry.title} | Tezhi Fire Safety`,
+    title: `${dictionary.inquiry.title} | ${company.siteName}`,
     description: dictionary.inquiry.description
   };
 }
@@ -39,7 +41,9 @@ export default async function LocalizedInquiryRoute({
     notFound();
   }
 
-  const selectedProduct = query?.product ? getLocalizedProduct(query.product, value) : undefined;
+  const selectedProduct = query?.product
+    ? await getLocalizedProduct(query.product, value)
+    : undefined;
 
   return <LocalizedInquiryPage locale={value} selectedProduct={selectedProduct} />;
 }

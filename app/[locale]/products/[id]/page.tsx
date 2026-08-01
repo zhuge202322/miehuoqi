@@ -1,35 +1,37 @@
 import { notFound } from "next/navigation";
 import { LocalizedProductDetailPage } from "@/components/localized-pages";
 import { getLocalizedProduct, isLocale, locales } from "@/lib/i18n";
-import { products } from "@/lib/products";
+import { getPublicContent } from "@/lib/cms-store";
 
 type LocalizedProductDetailProps = {
   params: Promise<{ id: string; locale: string }>;
 };
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const { products } = await getPublicContent();
   return locales.flatMap((locale) => products.map((product) => ({ id: product.id, locale })));
 }
 
 export async function generateMetadata({ params }: LocalizedProductDetailProps) {
   const { id, locale: value } = await params;
+  const { company } = await getPublicContent();
 
   if (!isLocale(value)) {
     return {
-      title: "Product Not Found | Tezhi Fire Safety"
+      title: `Product Not Found | ${company.siteName}`
     };
   }
 
-  const product = getLocalizedProduct(id, value);
+  const product = await getLocalizedProduct(id, value);
 
   if (!product) {
     return {
-      title: "Product Not Found | Tezhi Fire Safety"
+      title: `Product Not Found | ${company.siteName}`
     };
   }
 
   return {
-    title: `${product.name} | Tezhi Fire Safety`,
+    title: `${product.name} | ${company.siteName}`,
     description: product.summary
   };
 }
@@ -41,7 +43,7 @@ export default async function LocalizedProductDetailRoute({ params }: LocalizedP
     notFound();
   }
 
-  const product = getLocalizedProduct(id, value);
+  const product = await getLocalizedProduct(id, value);
 
   if (!product) {
     notFound();

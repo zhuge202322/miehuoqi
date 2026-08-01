@@ -2,16 +2,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
-import { products } from "@/lib/products";
+import { getPublicContent } from "@/lib/cms-store";
 import styles from "../subpages.module.css";
 
-export const metadata = {
-  title: "Products | Tezhi Fire Safety",
-  description:
-    "Industrial fire extinguisher catalog for dry powder, CO2, water-based, suspended and wheeled extinguisher procurement."
-};
+export async function generateMetadata() {
+  const { company } = await getPublicContent();
+  return {
+    title: `Products | ${company.siteName}`,
+    description: "Industrial fire extinguisher catalog for dry powder, CO2, water-based, suspended and wheeled extinguisher procurement."
+  };
+}
 
-export default function ProductsPage() {
+export default async function ProductsPage() {
+  const { products } = await getPublicContent();
   return (
     <>
       <SiteHeader currentPath="/products" />

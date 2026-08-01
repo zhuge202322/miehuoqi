@@ -4,6 +4,8 @@ out/
 
 .DS_Store
 *.log
+/public/uploads/
+/data/admin-auth.json
 
 .env
 .env*.local

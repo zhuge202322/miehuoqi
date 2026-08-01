@@ -1,5 +1,5 @@
-import type { Product } from "./products";
-import { products } from "./products";
+import type { PublicProduct as Product } from "./cms-types";
+import { getPublicContent } from "./cms-store";
 import {
   certificateImages,
   inspectionReports,
@@ -871,16 +871,16 @@ export type LocalizedProduct = Product & ProductTranslation;
 export function localizeProduct(product: Product, locale: Locale): LocalizedProduct {
   return {
     ...product,
-    ...productTranslations[locale][product.id]
+    ...(productTranslations[locale][product.id] ?? {})
   };
 }
 
-export function getLocalizedProducts(locale: Locale) {
-  return products.map((product) => localizeProduct(product, locale));
+export async function getLocalizedProducts(locale: Locale) {
+  return (await getPublicContent()).products.map((product) => localizeProduct(product, locale));
 }
 
-export function getLocalizedProduct(id: string, locale: Locale) {
-  const product = products.find((item) => item.id === id);
+export async function getLocalizedProduct(id: string, locale: Locale) {
+  const product = (await getPublicContent()).products.find((item) => item.id === id);
   return product ? localizeProduct(product, locale) : undefined;
 }
 
@@ -900,15 +900,20 @@ export function getLocalizedManualHighlights(locale: Locale) {
   return [...getDictionary(locale).manualHighlights];
 }
 
-export function getLocalizedCertificates(locale: Locale): CertificateImage[] {
+export async function getLocalizedCertificates(locale: Locale): Promise<CertificateImage[]> {
   const titlePrefix = {
     fr: "Certificat de qualification",
     es: "Certificado de calificación",
     ru: "Квалификационный сертификат"
   }[locale];
 
-  return certificateImages.map((item, index) => ({
-    ...item,
+  const images = (await getPublicContent()).sectionImages.filter(
+    (item) => item.page === "resources" && item.section === "certificates"
+  );
+
+  return images.map((item, index) => ({
+    image: item.image,
+    sourceUrl: item.image,
     title: `${titlePrefix} ${String(index + 1).padStart(2, "0")}`
   }));
 }
@@ -1028,8 +1033,10 @@ type LocalizedManualContent = {
   safetyNotes: string[];
 };
 
-function manualFamilyName(manual: MaintenanceManual, locale: Locale) {
-  const productsById = Object.fromEntries(getLocalizedProducts(locale).map((product) => [product.id, product]));
+async function manualFamilyName(manual: MaintenanceManual, locale: Locale) {
+  const productsById = Object.fromEntries(
+    (await getLocalizedProducts(locale)).map((product) => [product.id, product])
+  );
   if (manual.slug === "wheeled-dry-powder-20-35") {
     return {
       fr: "Extincteur sur roues à poudre ABC 20/35 kg",
@@ -1047,9 +1054,12 @@ function manualFamilyName(manual: MaintenanceManual, locale: Locale) {
   return productsById[manual.slug]?.name ?? manual.productFamily;
 }
 
-export function getLocalizedManualContent(manual: MaintenanceManual, locale: Locale): LocalizedManualContent {
+export async function getLocalizedManualContent(
+  manual: MaintenanceManual,
+  locale: Locale
+): Promise<LocalizedManualContent> {
   const dictionary = getDictionary(locale);
-  const family = manualFamilyName(manual, locale);
+  const family = await manualFamilyName(manual, locale);
   const templates = {
     fr: {
       title: `${family} - manuel d'utilisation et maintenance`,
@@ -1228,9 +1238,9 @@ export function getLocalizedManualContent(manual: MaintenanceManual, locale: Loc
   };
 }
 
-export function getLocalizedManuals(locale: Locale) {
-  return maintenanceManuals.map((manual) => {
-    const content = getLocalizedManualContent(manual, locale);
+export async function getLocalizedManuals(locale: Locale) {
+  return Promise.all(maintenanceManuals.map(async (manual) => {
+    const content = await getLocalizedManualContent(manual, locale);
     return {
       ...manual,
       agent: translatedValue(locale, manual.agent, manualAgentTranslations) ?? manual.agent,
@@ -1242,10 +1252,10 @@ export function getLocalizedManuals(locale: Locale) {
       type: content.type,
       summary: content.summary
     };
-  });
+  }));
 }
 
-export function getLocalizedManual(slug: string, locale: Locale) {
+export async function getLocalizedManual(slug: string, locale: Locale) {
   const manual = maintenanceManuals.find((item) => item.slug === slug);
   if (!manual) {
     return undefined;
@@ -1253,7 +1263,7 @@ export function getLocalizedManual(slug: string, locale: Locale) {
 
   return {
     ...manual,
-    ...getLocalizedManualContent(manual, locale),
+    ...(await getLocalizedManualContent(manual, locale)),
     agent: translatedValue(locale, manual.agent, manualAgentTranslations) ?? manual.agent,
     format: translatedValue(locale, manual.format, manualFormatTranslations) ?? manual.format,
     group: translatedValue(locale, manual.group, groupTranslations),

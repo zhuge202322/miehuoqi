@@ -34,6 +34,12 @@
   transition: transform 180ms ease, background 180ms ease;
 }
 
+.brandLogo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .brand:hover .brandMark {
   background: var(--fire-dark);
   transform: translateY(-1px) scale(1.03);

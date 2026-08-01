@@ -1,0 +1,487 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "handheld-series",
+      "name": "Handheld Series",
+      "description": "Portable extinguishers for commercial, vehicle and facility use.",
+      "sortOrder": 1,
+      "active": true
+    },
+    {
+      "id": "wheeled-series",
+      "name": "Wheeled Series",
+      "description": "High-capacity mobile extinguishers for industrial risks.",
+      "sortOrder": 2,
+      "active": true
+    },
+    {
+      "id": "automatic-series",
+      "name": "Automatic Series",
+      "description": "Automatic and suspended fire suppression equipment.",
+      "sortOrder": 3,
+      "active": true
+    }
+  ],
+  "products": [
+    {
+      "id": "portable-dry-powder",
+      "name": "Portable Dry Powder Fire Extinguisher",
+      "categoryId": "handheld-series",
+      "agent": "ABC Dry Powder",
+      "format": "Portable",
+      "image": "/images/products/portable-dry-powder.jpg",
+      "sourceUrl": "https://biz.cli.im/sc/EU1435813?type=biz",
+      "models": [
+        "MF/ABCE1",
+        "MF/ABCE2",
+        "MF/ABCE3",
+        "MF/ABCE4",
+        "MF/ABCE5",
+        "MF/ABCE8"
+      ],
+      "standards": [
+        "GB4351-2023"
+      ],
+      "temperature": "-20C to 60C",
+      "pressure": "1.2 MPa working pressure",
+      "charge": "0.95kg to 8.16kg",
+      "rating": "1A21BCE to 4A144BCE",
+      "summary": "Compact ABC dry powder extinguishers for commercial buildings, warehouses, vehicles and distributor programs.",
+      "sortOrder": 1,
+      "active": true
+    },
+    {
+      "id": "wheeled-dry-powder",
+      "name": "Wheeled Dry Powder Fire Extinguisher",
+      "categoryId": "wheeled-series",
+      "agent": "ABC Dry Powder",
+      "format": "Wheeled",
+      "image": "/images/products/wheeled-dry-powder.jpg",
+      "sourceUrl": "https://biz.cli.im/sc/IS1435814?type=biz",
+      "models": [
+        "MFT/ABCE20",
+        "MFT/ABCE35",
+        "MFT/ABCE50"
+      ],
+      "standards": [
+        "GB8109-2023"
+      ],
+      "temperature": "-20C to 60C",
+      "pressure": "1.2 MPa working pressure",
+      "charge": "19.6kg to 51.0kg",
+      "rating": "6A183BCE to 10A233BCE",
+      "summary": "High-capacity wheeled units for fuel depots, production floors, logistics hubs and large-risk zones.",
+      "sortOrder": 2,
+      "active": true
+    },
+    {
+      "id": "suspended-dry-powder",
+      "name": "Suspended Dry Powder Extinguishing Device",
+      "categoryId": "automatic-series",
+      "agent": "ABC Dry Powder",
+      "format": "Suspended",
+      "image": "/images/products/suspended-dry-powder.jpg",
+      "sourceUrl": "https://biz.cli.im/sc/IW1435815?type=biz",
+      "models": [
+        "FZX-ACT4",
+        "FZX-ACT6",
+        "FZX-ACT8"
+      ],
+      "standards": [
+        "Factory inspection",
+        "Project configurable"
+      ],
+      "temperature": "Project dependent",
+      "pressure": "Stored-pressure automatic activation",
+      "charge": "4kg to 8kg class",
+      "rating": "Cabinet and equipment-room protection",
+      "summary": "Ceiling-mounted automatic dry powder protection for unattended electrical rooms and compact risk areas.",
+      "sortOrder": 3,
+      "active": true
+    },
+    {
+      "id": "portable-co2",
+      "name": "Portable Carbon Dioxide Fire Extinguisher",
+      "categoryId": "handheld-series",
+      "agent": "CO2",
+      "format": "Portable",
+      "image": "/images/products/portable-co2.jpg",
+      "sourceUrl": "https://biz.cli.im/sc/HQ1438297?type=biz",
+      "models": [
+        "MT/2",
+        "MT/3",
+        "MT/5",
+        "MT/7"
+      ],
+      "standards": [
+        "Factory inspection",
+        "Pressure vessel control"
+      ],
+      "temperature": "-10C to 55C",
+      "pressure": "High-pressure CO2 cylinder",
+      "charge": "2kg to 7kg",
+      "rating": "Electrical and liquid fire scenarios",
+      "summary": "Clean-residue CO2 units for electrical panels, precision equipment, laboratories and office facilities.",
+      "sortOrder": 4,
+      "active": true
+    },
+    {
+      "id": "wheeled-co2",
+      "name": "Wheeled Carbon Dioxide Fire Extinguisher",
+      "categoryId": "wheeled-series",
+      "agent": "CO2",
+      "format": "Wheeled",
+      "image": "/images/products/wheeled-co2.jpg",
+      "sourceUrl": "https://biz.cli.im/sc/IX1438299?type=biz",
+      "models": [
+        "MTT/24",
+        "MTT/30"
+      ],
+      "standards": [
+        "Factory inspection",
+        "Pressure vessel control"
+      ],
+      "temperature": "-10C to 55C",
+      "pressure": "High-pressure CO2 cylinder",
+      "charge": "24kg to 30kg",
+      "rating": "Large electrical and mechanical areas",
+      "summary": "Mobile CO2 suppression capacity for workshops, substations, generator rooms and technical facilities.",
+      "sortOrder": 5,
+      "active": true
+    },
+    {
+      "id": "portable-water-based",
+      "name": "Portable Water-Based Fire Extinguisher",
+      "categoryId": "handheld-series",
+      "agent": "Water-Based",
+      "format": "Portable",
+      "image": "/images/products/portable-water-based.jpg",
+      "sourceUrl": "https://biz.cli.im/sc/MN1438300?type=biz",
+      "models": [
+        "MSZ/3",
+        "MSZ/6",
+        "MSZ/9"
+      ],
+      "standards": [
+        "Factory inspection",
+        "Water-based formulation"
+      ],
+      "temperature": "0C to 55C",
+      "pressure": "Stored-pressure cylinder",
+      "charge": "3L to 9L",
+      "rating": "Class A and selected liquid fire use",
+      "summary": "Water-based extinguishers designed for everyday building safety and environmentally conscious programs.",
+      "sortOrder": 6,
+      "active": true
+    },
+    {
+      "id": "wheeled-water-based",
+      "name": "Wheeled Water-Based Fire Extinguisher",
+      "categoryId": "wheeled-series",
+      "agent": "Water-Based",
+      "format": "Wheeled",
+      "image": "/images/products/wheeled-water-based.jpg",
+      "sourceUrl": "https://biz.cli.im/sc/KM1438301?type=biz",
+      "models": [
+        "MST/25",
+        "MST/45"
+      ],
+      "standards": [
+        "Factory inspection",
+        "Water-based formulation"
+      ],
+      "temperature": "0C to 55C",
+      "pressure": "Stored-pressure wheeled cylinder",
+      "charge": "25L to 45L",
+      "rating": "Large Class A fire load protection",
+      "summary": "Mobile water-based fire fighting capacity for factories, warehouses, public facilities and emergency teams.",
+      "sortOrder": 7,
+      "active": true
+    }
+  ],
+  "company": {
+    "siteName": "TEZHI FIRE",
+    "siteTagline": "GLOBAL SUPPLY",
+    "logo": "",
+    "legalName": "Hebei Tezhi Fire Fighting Equipment Co., Ltd.",
+    "phone": "+86 317 318 6119",
+    "email": "",
+    "whatsapp": "",
+    "address": "430m east of No. 3 Road, Hejian Economic Development Zone, Hebei, China",
+    "sourceProfile": "https://biz.cli.im/Pcview?name=https%3A%2F%2Fbiz.cli.im%2Ftest%2FHZ754984%3F&time=1"
+  },
+  "sectionImages": [
+    {
+      "id": "home-hero-background",
+      "page": "home",
+      "section": "hero-background",
+      "label": "Home hero background",
+      "image": "/images/company/hero-background.png",
+      "alt": "Fire extinguisher manufacturing background",
+      "sortOrder": 1,
+      "active": true
+    },
+    {
+      "id": "home-hero-factory",
+      "page": "home",
+      "section": "hero-factory",
+      "label": "Home hero factory image",
+      "image": "/images/company/factory-hero.webp",
+      "alt": "Hebei Tezhi factory",
+      "sortOrder": 2,
+      "active": true
+    },
+    {
+      "id": "about-factory",
+      "page": "about",
+      "section": "factory",
+      "label": "About factory image",
+      "image": "/images/company/factory-panel.webp",
+      "alt": "Hebei Tezhi factory building",
+      "sortOrder": 3,
+      "active": true
+    },
+    {
+      "id": "inquiry-map",
+      "page": "inquiry",
+      "section": "map",
+      "label": "Contact map",
+      "image": "/images/company/map.jpg",
+      "alt": "Factory map location",
+      "sortOrder": 4,
+      "active": true
+    },
+    {
+      "id": "certificate-01",
+      "page": "resources",
+      "section": "certificates",
+      "label": "Certificate 01",
+      "image": "/resources/certificates/certificate-01.jpg",
+      "alt": "Qualification certificate 01",
+      "sortOrder": 1,
+      "active": true
+    },
+    {
+      "id": "certificate-02",
+      "page": "resources",
+      "section": "certificates",
+      "label": "Certificate 02",
+      "image": "/resources/certificates/certificate-02.jpg",
+      "alt": "Qualification certificate 02",
+      "sortOrder": 2,
+      "active": true
+    },
+    {
+      "id": "certificate-03",
+      "page": "resources",
+      "section": "certificates",
+      "label": "Certificate 03",
+      "image": "/resources/certificates/certificate-03.jpg",
+      "alt": "Qualification certificate 03",
+      "sortOrder": 3,
+      "active": true
+    },
+    {
+      "id": "certificate-04",
+      "page": "resources",
+      "section": "certificates",
+      "label": "Certificate 04",
+      "image": "/resources/certificates/certificate-04.jpg",
+      "alt": "Qualification certificate 04",
+      "sortOrder": 4,
+      "active": true
+    },
+    {
+      "id": "certificate-05",
+      "page": "resources",
+      "section": "certificates",
+      "label": "Certificate 05",
+      "image": "/resources/certificates/certificate-05.jpg",
+      "alt": "Qualification certificate 05",
+      "sortOrder": 5,
+      "active": true
+    },
+    {
+      "id": "certificate-06",
+      "page": "resources",
+      "section": "certificates",
+      "label": "Certificate 06",
+      "image": "/resources/certificates/certificate-06.jpg",
+      "alt": "Qualification certificate 06",
+      "sortOrder": 6,
+      "active": true
+    },
+    {
+      "id": "certificate-07",
+      "page": "resources",
+      "section": "certificates",
+      "label": "Certificate 07",
+      "image": "/resources/certificates/certificate-07.jpg",
+      "alt": "Qualification certificate 07",
+      "sortOrder": 7,
+      "active": true
+    },
+    {
+      "id": "certificate-08",
+      "page": "resources",
+      "section": "certificates",
+      "label": "Certificate 08",
+      "image": "/resources/certificates/certificate-08.jpg",
+      "alt": "Qualification certificate 08",
+      "sortOrder": 8,
+      "active": true
+    },
+    {
+      "id": "certificate-09",
+      "page": "resources",
+      "section": "certificates",
+      "label": "Certificate 09",
+      "image": "/resources/certificates/certificate-09.jpg",
+      "alt": "Qualification certificate 09",
+      "sortOrder": 9,
+      "active": true
+    },
+    {
+      "id": "certificate-10",
+      "page": "resources",
+      "section": "certificates",
+      "label": "Certificate 10",
+      "image": "/resources/certificates/certificate-10.jpg",
+      "alt": "Qualification certificate 10",
+      "sortOrder": 10,
+      "active": true
+    },
+    {
+      "id": "certificate-11",
+      "page": "resources",
+      "section": "certificates",
+      "label": "Certificate 11",
+      "image": "/resources/certificates/certificate-11.jpg",
+      "alt": "Qualification certificate 11",
+      "sortOrder": 11,
+      "active": true
+    },
+    {
+      "id": "certificate-12",
+      "page": "resources",
+      "section": "certificates",
+      "label": "Certificate 12",
+      "image": "/resources/certificates/certificate-12.jpeg",
+      "alt": "Qualification certificate 12",
+      "sortOrder": 12,
+      "active": true
+    },
+    {
+      "id": "certificate-13",
+      "page": "resources",
+      "section": "certificates",
+      "label": "Certificate 13",
+      "image": "/resources/certificates/certificate-13.jpeg",
+      "alt": "Qualification certificate 13",
+      "sortOrder": 13,
+      "active": true
+    },
+    {
+      "id": "certificate-14",
+      "page": "resources",
+      "section": "certificates",
+      "label": "Certificate 14",
+      "image": "/resources/certificates/certificate-14.jpeg",
+      "alt": "Qualification certificate 14",
+      "sortOrder": 14,
+      "active": true
+    },
+    {
+      "id": "certificate-15",
+      "page": "resources",
+      "section": "certificates",
+      "label": "Certificate 15",
+      "image": "/resources/certificates/certificate-15.jpeg",
+      "alt": "Qualification certificate 15",
+      "sortOrder": 15,
+      "active": true
+    },
+    {
+      "id": "certificate-16",
+      "page": "resources",
+      "section": "certificates",
+      "label": "Certificate 16",
+      "image": "/resources/certificates/certificate-16.jpeg",
+      "alt": "Qualification certificate 16",
+      "sortOrder": 16,
+      "active": true
+    },
+    {
+      "id": "certificate-17",
+      "page": "resources",
+      "section": "certificates",
+      "label": "Certificate 17",
+      "image": "/resources/certificates/certificate-17.jpeg",
+      "alt": "Qualification certificate 17",
+      "sortOrder": 17,
+      "active": true
+    },
+    {
+      "id": "certificate-18",
+      "page": "resources",
+      "section": "certificates",
+      "label": "Certificate 18",
+      "image": "/resources/certificates/certificate-18.jpeg",
+      "alt": "Qualification certificate 18",
+      "sortOrder": 18,
+      "active": true
+    },
+    {
+      "id": "certificate-19",
+      "page": "resources",
+      "section": "certificates",
+      "label": "Certificate 19",
+      "image": "/resources/certificates/certificate-19.jpeg",
+      "alt": "Qualification certificate 19",
+      "sortOrder": 19,
+      "active": true
+    },
+    {
+      "id": "certificate-20",
+      "page": "resources",
+      "section": "certificates",
+      "label": "Certificate 20",
+      "image": "/resources/certificates/certificate-20.jpeg",
+      "alt": "Qualification certificate 20",
+      "sortOrder": 20,
+      "active": true
+    },
+    {
+      "id": "certificate-21",
+      "page": "resources",
+      "section": "certificates",
+      "label": "Certificate 21",
+      "image": "/resources/certificates/certificate-21.jpeg",
+      "alt": "Qualification certificate 21",
+      "sortOrder": 21,
+      "active": true
+    },
+    {
+      "id": "certificate-22",
+      "page": "resources",
+      "section": "certificates",
+      "label": "Certificate 22",
+      "image": "/resources/certificates/certificate-22.jpeg",
+      "alt": "Qualification certificate 22",
+      "sortOrder": 22,
+      "active": true
+    },
+    {
+      "id": "certificate-23",
+      "page": "resources",
+      "section": "certificates",
+      "label": "Certificate 23",
+      "image": "/resources/certificates/certificate-23.jpeg",
+      "alt": "Qualification certificate 23",
+      "sortOrder": 23,
+      "active": true
+    }
+  ],
+  "updatedAt": "2026-08-01T07:52:41.363Z"
+}

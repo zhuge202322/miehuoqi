@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: LocalizedManualProps) {
     };
   }
 
-  const manual = getLocalizedManual(slug, value);
+  const manual = await getLocalizedManual(slug, value);
 
   if (!manual) {
     return {
@@ -43,7 +43,7 @@ export default async function LocalizedManualRoute({ params }: LocalizedManualPr
     notFound();
   }
 
-  const manual = getLocalizedManual(slug, value);
+  const manual = await getLocalizedManual(slug, value);
 
   if (!manual) {
     notFound();

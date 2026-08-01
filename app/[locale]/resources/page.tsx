@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { LocalizedResourcesPage } from "@/components/localized-pages";
 import { getDictionary, isLocale, locales } from "@/lib/i18n";
+import { getPublicContent } from "@/lib/cms-store";
 
 type LocalizedResourcesProps = {
   params: Promise<{ locale: string }>;
@@ -12,17 +13,18 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: LocalizedResourcesProps) {
   const { locale: value } = await params;
+  const { company } = await getPublicContent();
 
   if (!isLocale(value)) {
     return {
-      title: "Resources | Tezhi Fire Safety"
+      title: `Resources | ${company.siteName}`
     };
   }
 
   const dictionary = getDictionary(value);
 
   return {
-    title: `${dictionary.resources.title} | Tezhi Fire Safety`,
+    title: `${dictionary.resources.title} | ${company.siteName}`,
     description: dictionary.resources.description
   };
 }

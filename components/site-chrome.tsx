@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Flame, Mail } from "lucide-react";
 import { dictionaries, localizedPath, locales, type Locale } from "@/lib/i18n";
-import { company } from "@/lib/products";
+import { getPublicContent } from "@/lib/cms-store";
 import styles from "./site-chrome.module.css";
 
 const navItems = [
@@ -37,7 +37,8 @@ function pathForLocale(targetLocale: Locale | "en", path: string) {
   return targetLocale === "en" ? normalizedPath : localizedPath(targetLocale, normalizedPath);
 }
 
-export function SiteHeader({ currentPath = "/", locale }: SiteChromeProps) {
+export async function SiteHeader({ currentPath = "/", locale }: SiteChromeProps) {
+  const { company } = await getPublicContent();
   const dictionary = locale ? dictionaries[locale] : englishChrome;
   const homeHref = locale ? localizedPath(locale, "/") : "/";
   const quoteHref = locale ? localizedPath(locale, "/inquiry") : "/inquiry";
@@ -45,13 +46,13 @@ export function SiteHeader({ currentPath = "/", locale }: SiteChromeProps) {
   return (
     <header className={styles.header}>
       <div className={`container ${styles.headerInner}`}>
-        <Link aria-label="Tezhi Fire Safety home" className={styles.brand} href={homeHref}>
+        <Link aria-label={`${company.siteName} home`} className={styles.brand} href={homeHref}>
           <span className={styles.brandMark}>
-            <Flame aria-hidden="true" size={22} />
+            {company.logo ? <img alt="" className={styles.brandLogo} src={company.logo} /> : <Flame aria-hidden="true" size={22} />}
           </span>
           <span>
-            <strong>TEZHI FIRE</strong>
-            <small>GLOBAL SUPPLY</small>
+            <strong>{company.siteName}</strong>
+            <small>{company.siteTagline}</small>
           </span>
         </Link>
 
@@ -87,19 +88,20 @@ export function SiteHeader({ currentPath = "/", locale }: SiteChromeProps) {
   );
 }
 
-export function SiteFooter({ locale }: SiteChromeProps) {
+export async function SiteFooter({ locale }: SiteChromeProps) {
+  const { company } = await getPublicContent();
   const dictionary = locale ? dictionaries[locale] : englishChrome;
 
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.footerGrid}`}>
         <div>
-          <strong>TEZHI FIRE GLOBAL SUPPLY</strong>
+          <strong>{company.siteName} {company.siteTagline}</strong>
           <p>{company.legalName}</p>
         </div>
         <div>
           <a href={company.sourceProfile}>{dictionary.footer.source}</a>
-          <a href={company.telHref}>
+          <a href={company.email ? `mailto:${company.email}` : `tel:${company.phone.replace(/[^+\d]/g, "")}`}>
             <Mail aria-hidden="true" size={16} />
             {dictionary.footer.contact}
           </a>

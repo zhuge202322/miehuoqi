@@ -12,25 +12,21 @@ import {
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { CertificateGallery } from "@/components/certificate-gallery";
 import {
-  certificateImages,
   inspectionReports,
   maintenanceManuals,
   manualHighlights,
   resourceOverview
 } from "@/lib/resources";
+import { getPublicContent } from "@/lib/cms-store";
 import styles from "../subpages.module.css";
 
-export const metadata = {
-  title: "Resources | Tezhi Fire Safety",
-  description:
-    "Qualification certificates, inspection reports, and operation and maintenance manuals for Tezhi fire extinguisher products."
-};
-
-const resourceStats = [
-  ["23+", "Certificate images"],
-  ["23", "Inspection report indexes"],
-  ["7", "Manual categories"]
-];
+export async function generateMetadata() {
+  const { company } = await getPublicContent();
+  return {
+    title: `Resources | ${company.siteName}`,
+    description: "Qualification certificates, inspection reports, and operation and maintenance manuals for fire extinguisher products."
+  };
+}
 
 function grouped<T extends { group?: string }>(items: T[]) {
   return items.reduce<Record<string, T[]>>((acc, item) => {
@@ -40,7 +36,15 @@ function grouped<T extends { group?: string }>(items: T[]) {
   }, {});
 }
 
-export default function ResourcesPage() {
+export default async function ResourcesPage() {
+  const certificateImages = (await getPublicContent()).sectionImages
+    .filter((item) => item.page === "resources" && item.section === "certificates")
+    .map((item) => ({ title: item.label, image: item.image, sourceUrl: item.image }));
+  const resourceStats = [
+    [String(certificateImages.length), "Certificate images"],
+    ["23", "Inspection report indexes"],
+    ["7", "Manual categories"]
+  ];
   const reportGroups = grouped(inspectionReports);
   const manualGroups = grouped(maintenanceManuals);
 

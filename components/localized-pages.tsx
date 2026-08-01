@@ -15,7 +15,9 @@ import {
   FileText,
   Gauge,
   Globe2,
+  Mail,
   MapPin,
+  MessageCircle,
   PackageCheck,
   Phone,
   ShieldAlert,
@@ -38,10 +40,9 @@ import {
   type Locale,
   type LocalizedProduct
 } from "@/lib/i18n";
-import { company } from "@/lib/products";
+import { findSectionImage, getPublicContent } from "@/lib/cms-store";
 import type { MaintenanceManual } from "@/lib/resources";
 
-const metricValues = ["7", "GB", "B2B", "24H"] as const;
 const capabilityIcons = [Factory, ClipboardCheck, Globe2] as const;
 
 function grouped<T extends { group?: string }>(items: T[]) {
@@ -64,25 +65,33 @@ function ResourceIcon({ id, size = 28 }: { id: string; size?: number }) {
   return <BookOpenCheck aria-hidden="true" size={size} />;
 }
 
-export function LocalizedHomePage({ locale }: { locale: Locale }) {
+export async function LocalizedHomePage({ locale }: { locale: Locale }) {
   const dictionary = getDictionary(locale);
-  const products = getLocalizedProducts(locale);
+  const products = await getLocalizedProducts(locale);
+  const { company, sectionImages } = await getPublicContent();
+  const heroBackground = findSectionImage(sectionImages, "home", "hero-background");
+  const heroFactory = findSectionImage(sectionImages, "home", "hero-factory");
+  const mapImage = findSectionImage(sectionImages, "inquiry", "map");
+  const metricValues = [String(products.length), "GB", "B2B", "24H"] as const;
   const resources = getLocalizedResourceCards(locale);
   const agentFilters = Array.from(new Set(products.map((product) => product.agent)));
   const formatFilters = Array.from(new Set(products.map((product) => product.format)));
-  const qualityRows = [
-    [products[0].name, "GB4351-2023", "MF/ABCE1-8", "-20C to 60C"],
-    [products[1].name, "GB8109-2023", "MFT/ABCE20-50", "-20C to 60C"],
-    [products[3].name, "Pressure vessel control", "MT / MTT series", "-10C to 55C"],
-    [products[5].name, "Factory inspection", "MSZ / MST series", "0C to 55C"]
-  ];
+  const qualityRows = products.slice(0, 4).map((product) => [
+    product.name,
+    product.standards.join(" / "),
+    product.models.join(", "),
+    product.temperature
+  ]);
 
   return (
     <>
       <SiteHeader currentPath="/" locale={locale} />
       <main>
         <section className={homeStyles.hero}>
-          <div className={homeStyles.heroBackdrop} />
+          <div
+            className={homeStyles.heroBackdrop}
+            style={heroBackground ? { backgroundImage: `linear-gradient(120deg, rgba(211, 47, 47, 0.23), transparent 42%), linear-gradient(90deg, rgba(0, 0, 0, 0.94), rgba(0, 0, 0, 0.55)), url("${heroBackground.image}")` } : { backgroundImage: "linear-gradient(90deg, #1a1c1c, #2f3131)" }}
+          />
           <div className={`container ${homeStyles.heroGrid}`}>
             <div className={homeStyles.heroCopy}>
               <span className="eyebrow">
@@ -107,16 +116,16 @@ export function LocalizedHomePage({ locale }: { locale: Locale }) {
                 <span className="technical">SOURCE / HZ754984</span>
                 <span>{dictionary.home.verified}</span>
               </div>
-              <div className={homeStyles.heroImageWrap}>
+              {heroFactory ? <div className={homeStyles.heroImageWrap}>
                 <Image
-                  alt={company.legalName}
+                  alt={heroFactory.alt || company.legalName}
                   className={homeStyles.heroImage}
                   fill
                   priority
                   sizes="(max-width: 900px) 90vw, 520px"
-                  src={company.heroImages[0]}
+                  src={heroFactory.image}
                 />
-              </div>
+              </div> : null}
               <div className={homeStyles.metricGrid}>
                 {dictionary.home.metrics.map((label, index) => (
                   <div className={homeStyles.metric} key={label}>
@@ -345,23 +354,25 @@ export function LocalizedHomePage({ locale }: { locale: Locale }) {
             <aside className={homeStyles.contactPanel}>
               <div>
                 <h3>{dictionary.home.directContact}</h3>
-                <a href={company.telHref}>
+                <a href={`tel:${company.phone.replace(/[^+\d]/g, "")}`}>
                   <Phone aria-hidden="true" size={19} />
                   {company.phone}
                 </a>
+                {company.email ? <a href={`mailto:${company.email}`}><Mail aria-hidden="true" size={19} />{company.email}</a> : null}
+                {company.whatsapp ? <a href={`https://wa.me/${company.whatsapp.replace(/\D/g, "")}`}><MessageCircle aria-hidden="true" size={19} />{company.whatsapp}</a> : null}
                 <p>
                   <MapPin aria-hidden="true" size={19} />
                   {company.address}
                 </p>
               </div>
-              <div className={homeStyles.mapCard}>
+              {mapImage ? <div className={homeStyles.mapCard}>
                 <Image
-                  alt={company.legalName}
+                  alt={mapImage.alt || company.legalName}
                   fill
                   sizes="(max-width: 900px) 90vw, 420px"
-                  src={company.mapImage}
+                  src={mapImage.image}
                 />
-              </div>
+              </div> : null}
               <div className={homeStyles.contactStats}>
                 <span>
                   <Building2 aria-hidden="true" size={20} />
@@ -389,9 +400,9 @@ export function LocalizedHomePage({ locale }: { locale: Locale }) {
   );
 }
 
-export function LocalizedProductsPage({ locale }: { locale: Locale }) {
+export async function LocalizedProductsPage({ locale }: { locale: Locale }) {
   const dictionary = getDictionary(locale);
-  const products = getLocalizedProducts(locale);
+  const products = await getLocalizedProducts(locale);
 
   return (
     <>
@@ -446,7 +457,7 @@ export function LocalizedProductsPage({ locale }: { locale: Locale }) {
   );
 }
 
-export function LocalizedProductDetailPage({
+export async function LocalizedProductDetailPage({
   locale,
   product
 }: {
@@ -454,7 +465,7 @@ export function LocalizedProductDetailPage({
   product: LocalizedProduct;
 }) {
   const dictionary = getDictionary(locale);
-  const products = getLocalizedProducts(locale);
+  const products = await getLocalizedProducts(locale);
   const rows = [
     [dictionary.productFields.category, product.category],
     [dictionary.productFields.agent, product.agent],
@@ -583,9 +594,11 @@ export function LocalizedProductDetailPage({
   );
 }
 
-export function LocalizedAboutPage({ locale }: { locale: Locale }) {
+export async function LocalizedAboutPage({ locale }: { locale: Locale }) {
   const dictionary = getDictionary(locale);
   const resources = getLocalizedResourceCards(locale);
+  const { company, sectionImages } = await getPublicContent();
+  const factoryImage = findSectionImage(sectionImages, "about", "factory");
 
   return (
     <>
@@ -623,14 +636,14 @@ export function LocalizedAboutPage({ locale }: { locale: Locale }) {
             <div className={subStyles.panelDark}>
               <span className="section-label">{dictionary.about.imageLabel}</span>
               <h2>{dictionary.about.imageTitle}</h2>
-              <div className={subStyles.map} style={{ aspectRatio: "16 / 10" }}>
+              {factoryImage ? <div className={subStyles.map} style={{ aspectRatio: "16 / 10" }}>
                 <Image
-                  alt={company.legalName}
+                  alt={factoryImage.alt || company.legalName}
                   fill
                   sizes="(max-width: 900px) 90vw, 620px"
-                  src={company.heroImages[1]}
+                  src={factoryImage.image}
                 />
-              </div>
+              </div> : null}
             </div>
           </div>
         </section>
@@ -685,15 +698,16 @@ export function LocalizedAboutPage({ locale }: { locale: Locale }) {
   );
 }
 
-export function LocalizedResourcesPage({ locale }: { locale: Locale }) {
+export async function LocalizedResourcesPage({ locale }: { locale: Locale }) {
   const dictionary = getDictionary(locale);
   const resources = getLocalizedResourceCards(locale);
   const reports = getLocalizedInspectionReports(locale);
-  const manuals = getLocalizedManuals(locale);
+  const manuals = await getLocalizedManuals(locale);
+  const certificates = await getLocalizedCertificates(locale);
   const reportGroups = grouped(reports);
   const manualGroups = grouped(manuals);
   const stats = [
-    ["23+", dictionary.resources.stats[0]],
+    [String(certificates.length), dictionary.resources.stats[0]],
     ["23", dictionary.resources.stats[1]],
     ["7", dictionary.resources.stats[2]]
   ];
@@ -767,7 +781,7 @@ export function LocalizedResourcesPage({ locale }: { locale: Locale }) {
 
           <div className="container">
             <CertificateGallery
-              certificates={getLocalizedCertificates(locale)}
+              certificates={certificates}
               labels={{
                 close: dictionary.resources.closePreview,
                 next: dictionary.resources.next,
@@ -999,7 +1013,7 @@ export function LocalizedManualPage({
   );
 }
 
-export function LocalizedInquiryPage({
+export async function LocalizedInquiryPage({
   locale,
   selectedProduct
 }: {
@@ -1007,7 +1021,9 @@ export function LocalizedInquiryPage({
   selectedProduct?: LocalizedProduct;
 }) {
   const dictionary = getDictionary(locale);
-  const products = getLocalizedProducts(locale);
+  const products = await getLocalizedProducts(locale);
+  const { company, sectionImages } = await getPublicContent();
+  const mapImage = findSectionImage(sectionImages, "inquiry", "map");
 
   return (
     <>
@@ -1090,23 +1106,25 @@ export function LocalizedInquiryPage({
               <span className="section-label">{dictionary.inquiry.contactLabel}</span>
               <h2>{dictionary.inquiry.directTitle}</h2>
               <div className={subStyles.contactStack}>
-                <a href={company.telHref}>
+                <a href={`tel:${company.phone.replace(/[^+\d]/g, "")}`}>
                   <Phone aria-hidden="true" size={19} />
                   {company.phone}
                 </a>
+                {company.email ? <a href={`mailto:${company.email}`}><Mail aria-hidden="true" size={19} />{company.email}</a> : null}
+                {company.whatsapp ? <a href={`https://wa.me/${company.whatsapp.replace(/\D/g, "")}`}><MessageCircle aria-hidden="true" size={19} />{company.whatsapp}</a> : null}
                 <p>
                   <MapPin aria-hidden="true" size={19} />
                   {company.address}
                 </p>
               </div>
-              <div className={subStyles.map}>
+              {mapImage ? <div className={subStyles.map}>
                 <Image
-                  alt={company.legalName}
+                  alt={mapImage.alt || company.legalName}
                   fill
                   sizes="(max-width: 900px) 90vw, 420px"
-                  src={company.mapImage}
+                  src={mapImage.image}
                 />
-              </div>
+              </div> : null}
             </aside>
           </div>
         </section>

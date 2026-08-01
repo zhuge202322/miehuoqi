@@ -10,17 +10,22 @@ import {
   ShieldCheck
 } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
-import { certifications, company } from "@/lib/products";
+import { certifications } from "@/lib/products";
+import { findSectionImage, getPublicContent } from "@/lib/cms-store";
 import { resourceOverview } from "@/lib/resources";
 import styles from "../subpages.module.css";
 
-export const metadata = {
-  title: "About | Tezhi Fire Safety",
-  description:
-    "Company profile for Hebei Tezhi Fire Fighting Equipment Co., Ltd., a manufacturer of extinguisher and fire protection products."
-};
+export async function generateMetadata() {
+  const { company } = await getPublicContent();
+  return {
+    title: `About | ${company.siteName}`,
+    description: `Company profile for ${company.legalName}, a manufacturer of extinguisher and fire protection products.`
+  };
+}
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const { company, sectionImages } = await getPublicContent();
+  const factoryImage = findSectionImage(sectionImages, "about", "factory");
   return (
     <>
       <SiteHeader currentPath="/about" />
@@ -68,14 +73,14 @@ export default function AboutPage() {
             <div className={styles.panelDark}>
               <span className="section-label">Source imagery</span>
               <h2>Factory Signal</h2>
-              <div className={styles.map} style={{ aspectRatio: "16 / 10" }}>
+              {factoryImage ? <div className={styles.map} style={{ aspectRatio: "16 / 10" }}>
                 <Image
-                  alt="Hebei Tezhi Fire Fighting Equipment Co., Ltd. company image"
+                  alt={factoryImage.alt || company.legalName}
                   fill
                   sizes="(max-width: 900px) 90vw, 620px"
-                  src={company.heroImages[1]}
+                  src={factoryImage.image}
                 />
-              </div>
+              </div> : null}
             </div>
           </div>
         </section>

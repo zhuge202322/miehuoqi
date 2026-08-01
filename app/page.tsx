@@ -9,7 +9,9 @@ import {
   FileBadge,
   FileText,
   Globe2,
+  Mail,
   MapPin,
+  MessageCircle,
   PackageCheck,
   Phone,
   ShieldCheck,
@@ -17,16 +19,10 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
-import { company, products } from "@/lib/products";
+import { findSectionImage, getPublicContent } from "@/lib/cms-store";
+import type { CompanySettings, ProductCategory, PublicProduct, SectionImage } from "@/lib/cms-types";
 import { resourceOverview } from "@/lib/resources";
 import styles from "./page.module.css";
-
-const metrics = [
-  ["7", "Product families"],
-  ["GB", "Standards referenced"],
-  ["B2B", "Distributor ready"],
-  ["24H", "Quote workflow"]
-];
 
 const capabilityItems = [
   {
@@ -53,10 +49,21 @@ const qualityRows = [
   ["Water-based series", "Factory inspection", "MSZ / MST series", "0C to 55C"]
 ];
 
-function Hero() {
+function Hero({ company, images, productCount }: { company: CompanySettings; images: SectionImage[]; productCount: number }) {
+  const background = findSectionImage(images, "home", "hero-background");
+  const factoryImage = findSectionImage(images, "home", "hero-factory");
+  const metrics = [
+    [String(productCount), "Product families"],
+    ["GB", "Standards referenced"],
+    ["B2B", "Distributor ready"],
+    ["24H", "Quote workflow"]
+  ];
   return (
     <section className={styles.hero}>
-      <div className={styles.heroBackdrop} />
+      <div
+        className={styles.heroBackdrop}
+        style={background ? { backgroundImage: `linear-gradient(120deg, rgba(211, 47, 47, 0.23), transparent 42%), linear-gradient(90deg, rgba(0, 0, 0, 0.94), rgba(0, 0, 0, 0.55)), url("${background.image}")` } : { backgroundImage: "linear-gradient(90deg, #1a1c1c, #2f3131)" }}
+      />
       <div className={`container ${styles.heroGrid}`}>
         <div className={styles.heroCopy}>
           <span className="eyebrow">
@@ -87,16 +94,16 @@ function Hero() {
             <span className="technical">SOURCE / HZ754984</span>
             <span>VERIFIED PRODUCT DATA</span>
           </div>
-          <div className={styles.heroImageWrap}>
+          {factoryImage ? <div className={styles.heroImageWrap}>
             <Image
-              alt="Factory image from Hebei Tezhi Fire Fighting Equipment Co., Ltd."
+              alt={factoryImage.alt || company.legalName}
               className={styles.heroImage}
               fill
               priority
               sizes="(max-width: 900px) 90vw, 520px"
-              src={company.heroImages[0]}
+              src={factoryImage.image}
             />
-          </div>
+          </div> : null}
           <div className={styles.metricGrid}>
             {metrics.map(([value, label]) => (
               <div className={styles.metric} key={label}>
@@ -111,7 +118,7 @@ function Hero() {
   );
 }
 
-function ProductCatalog() {
+function ProductCatalog({ products, categories }: { products: PublicProduct[]; categories: ProductCategory[] }) {
   return (
     <section className={styles.catalog} id="products">
       <div className={`container ${styles.sectionHead}`}>
@@ -129,19 +136,13 @@ function ProductCatalog() {
         <aside className={styles.filterRail}>
           <h3>Procurement Filters</h3>
           <div>
-            <span>Suppression Agent</span>
-            <label>
-              <input defaultChecked type="checkbox" />
-              ABC Dry Powder
-            </label>
-            <label>
-              <input defaultChecked type="checkbox" />
-              CO2 Carbon Dioxide
-            </label>
-            <label>
-              <input defaultChecked type="checkbox" />
-              Water-Based
-            </label>
+            <span>Product Categories</span>
+            {categories.map((category) => (
+              <label key={category.id}>
+                <input defaultChecked type="checkbox" />
+                {category.name}
+              </label>
+            ))}
           </div>
           <div>
             <span>Format</span>
@@ -239,7 +240,13 @@ function Capabilities() {
   );
 }
 
-function Quality() {
+function Quality({ products }: { products: PublicProduct[] }) {
+  const qualityRows = products.slice(0, 4).map((product) => [
+    product.name,
+    product.standards.join(" / "),
+    product.models.join(", "),
+    product.temperature
+  ]);
   return (
     <section className={styles.quality} id="quality">
       <div className={`container ${styles.sectionHead}`}>
@@ -301,7 +308,8 @@ function Quality() {
   );
 }
 
-function Inquiry() {
+function Inquiry({ company, images, products }: { company: CompanySettings; images: SectionImage[]; products: PublicProduct[] }) {
+  const mapImage = findSectionImage(images, "inquiry", "map");
   return (
     <section className={styles.inquiry} id="inquiry">
       <div className={`container ${styles.inquiryGrid}`}>
@@ -363,23 +371,25 @@ function Inquiry() {
         <aside className={styles.contactPanel}>
           <div>
             <h3>Direct Contact</h3>
-            <a href={company.telHref}>
+            <a href={`tel:${company.phone.replace(/[^+\d]/g, "")}`}>
               <Phone aria-hidden="true" size={19} />
               {company.phone}
             </a>
+            {company.email ? <a href={`mailto:${company.email}`}><Mail aria-hidden="true" size={19} />{company.email}</a> : null}
+            {company.whatsapp ? <a href={`https://wa.me/${company.whatsapp.replace(/\D/g, "")}`}><MessageCircle aria-hidden="true" size={19} />{company.whatsapp}</a> : null}
             <p>
               <MapPin aria-hidden="true" size={19} />
               {company.address}
             </p>
           </div>
-          <div className={styles.mapCard}>
+          {mapImage ? <div className={styles.mapCard}>
             <Image
-              alt="Map location for Hebei Tezhi Fire Fighting Equipment Co., Ltd."
+              alt={mapImage.alt || company.legalName}
               fill
               sizes="(max-width: 900px) 90vw, 420px"
-              src={company.mapImage}
+              src={mapImage.image}
             />
-          </div>
+          </div> : null}
           <div className={styles.contactStats}>
             <span>
               <Building2 aria-hidden="true" size={20} />
@@ -404,16 +414,17 @@ function Inquiry() {
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  const { categories, company, products, sectionImages } = await getPublicContent();
   return (
     <>
       <SiteHeader currentPath="/" />
       <main>
-        <Hero />
-        <ProductCatalog />
+        <Hero company={company} images={sectionImages} productCount={products.length} />
+        <ProductCatalog categories={categories} products={products} />
         <Capabilities />
-        <Quality />
-        <Inquiry />
+        <Quality products={products} />
+        <Inquiry company={company} images={sectionImages} products={products} />
       </main>
       <SiteFooter />
     </>

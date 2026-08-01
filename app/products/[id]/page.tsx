@@ -3,35 +3,38 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
-import { products } from "@/lib/products";
+import { getPublicContent } from "@/lib/cms-store";
 import styles from "../../subpages.module.css";
 
 type ProductDetailProps = {
   params: Promise<{ id: string }>;
 };
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
+  const { products } = await getPublicContent();
   return products.map((product) => ({ id: product.id }));
 }
 
 export async function generateMetadata({ params }: ProductDetailProps) {
   const { id } = await params;
+  const { company, products } = await getPublicContent();
   const product = products.find((item) => item.id === id);
 
   if (!product) {
     return {
-      title: "Product Not Found | Tezhi Fire Safety"
+      title: `Product Not Found | ${company.siteName}`
     };
   }
 
   return {
-    title: `${product.name} | Tezhi Fire Safety`,
+    title: `${product.name} | ${company.siteName}`,
     description: product.summary
   };
 }
 
 export default async function ProductDetailPage({ params }: ProductDetailProps) {
   const { id } = await params;
+  const { products } = await getPublicContent();
   const product = products.find((item) => item.id === id);
 
   if (!product) {

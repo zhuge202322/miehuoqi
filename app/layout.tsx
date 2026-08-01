@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Sans, Inter, JetBrains_Mono } from "next/font/google";
+import { getPublicContent } from "@/lib/cms-store";
 import "./globals.css";
 
 const plex = IBM_Plex_Sans({
@@ -19,11 +20,14 @@ const mono = JetBrains_Mono({
   weight: ["400", "500", "600", "700"]
 });
 
-export const metadata: Metadata = {
-  title: "Tezhi Fire Safety | Fire Extinguisher Manufacturer",
-  description:
-    "B2B fire extinguisher manufacturer supplying dry powder, CO2, water-based and wheeled fire extinguishers for global distributors and industrial buyers."
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { company } = await getPublicContent();
+  return {
+    title: `${company.siteName} | Fire Extinguisher Manufacturer`,
+    description:
+      "B2B fire extinguisher manufacturer supplying dry powder, CO2, water-based and wheeled fire extinguishers for global distributors and industrial buyers."
+  };
+}
 
 export default function RootLayout({
   children
