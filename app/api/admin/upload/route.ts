@@ -1,8 +1,7 @@
-import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
-import { writePersistentUpload } from "@/lib/persistent-storage";
+import { saveUploadedFile } from "@/lib/upload-storage";
 
 const allowedTypes = new Map([
   ["image/jpeg", ".jpg"],
@@ -31,11 +30,7 @@ export async function POST(request: Request) {
   }
 
   const fileName = `${Date.now()}-${randomUUID()}${extension}`;
-  await writePersistentUpload(
-    `uploads/${fileName}`,
-    path.join(process.cwd(), "public", "uploads", fileName),
-    file
-  );
+  await saveUploadedFile(fileName, file);
 
   return NextResponse.json({ url: `/uploads/${fileName}` });
 }

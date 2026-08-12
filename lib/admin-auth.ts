@@ -1,19 +1,15 @@
 import "server-only";
 
-import path from "node:path";
 import { createHmac, randomBytes, scrypt as scryptCallback, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 import { cookies } from "next/headers";
-import { readPersistentText, writePersistentText } from "./persistent-storage";
+import { getDatabase } from "./database";
 
 export const adminCookieName = "miehuoqi_admin_session";
 const sessionLifetimeSeconds = 60 * 60 * 12;
 const scrypt = promisify(scryptCallback);
-const authDataPath = path.join(process.cwd(), "data", "admin-auth.json");
-const authBlobPath = "cms/admin-auth.json";
 
 type AdminAuthRecord = {
-  version: 1;
   passwordHash: string;
   sessionVersion: string;
   updatedAt: string;
@@ -48,8 +44,11 @@ function safeEqual(left: string, right: string) {
 }
 
 async function readAuthRecord() {
-  const raw = await readPersistentText(authBlobPath, authDataPath);
-  return raw ? (JSON.parse(raw) as AdminAuthRecord) : null;
+  const row = getDatabase().prepare(`
+    SELECT password_hash AS passwordHash, session_version AS sessionVersion, updated_at AS updatedAt
+    FROM admin_auth WHERE id = 1
+  `).get() as AdminAuthRecord | undefined;
+  return row ?? null;
 }
 
 async function hashPassword(password: string) {
@@ -83,16 +82,18 @@ export async function updateAdminPassword(currentPassword: string, newPassword: 
   if (!(await validateCredentials(username, currentPassword))) return false;
 
   const record: AdminAuthRecord = {
-    version: 1,
     passwordHash: await hashPassword(newPassword),
     sessionVersion: randomBytes(16).toString("hex"),
     updatedAt: new Date().toISOString()
   };
-  await writePersistentText(
-    authBlobPath,
-    authDataPath,
-    `${JSON.stringify(record, null, 2)}\n`
-  );
+  getDatabase().prepare(`
+    INSERT INTO admin_auth (id, password_hash, session_version, updated_at)
+    VALUES (1, @passwordHash, @sessionVersion, @updatedAt)
+    ON CONFLICT(id) DO UPDATE SET
+      password_hash = excluded.password_hash,
+      session_version = excluded.session_version,
+      updated_at = excluded.updated_at
+  `).run(record);
   return true;
 }
 

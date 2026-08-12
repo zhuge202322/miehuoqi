@@ -5,7 +5,11 @@ out/
 .DS_Store
 *.log
 /public/uploads/
+/data/uploads/
 /data/admin-auth.json
+/data/*.sqlite
+/data/*.sqlite-shm
+/data/*.sqlite-wal
 
 .env
 .env*.local
